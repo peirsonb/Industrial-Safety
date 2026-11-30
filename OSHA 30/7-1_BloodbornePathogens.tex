@@ -1,0 +1,1081 @@
+%gswin64c -sDEVICE=pdfwrite -dCompatibilityLevel=1.5 -dNOPAUSE -dQUIET -dBATCH -dPrinted=false -sOutputFile=foo-compressed.pdf foo.pdf
+
+% ============================================================================
+% Accessibility
+% ============================================================================
+\DocumentMetadata{
+  lang = en-US, 
+  pdfstandard = ua-2, 
+  tagging = on, 
+  tagging-setup = {math/setup=mathml-SE}
+}
+
+% ============================================================================
+% Document Properties - used on title slide and PDF metadata fields
+% ============================================================================
+\def\PresTitle{Bloodborne Pathogens}  % Required - top line of title slide
+\def\PresSubtitle{OSHA 30-Hour Outreach Training}         % Optional - second line
+\def\PresAuthor{Brad Peirson}               % Required - below dividing line
+\def\PresInstitute{College of Information Technology and Engineering}       % Optional
+\def\PresDate{}                             % Optional
+\def\PresKeywords{}                         % Optional - used for hyperref
+
+% Presentation Formatting
+% ============================================================================
+\input{../ltxtalk_preamble.tex}
+
+% ============================================================================
+% Document Content
+% ============================================================================
+\begin{document}
+
+\maketitle              % Redefined in the preamble to generate a full frame
+
+\begin{frame}
+    \frametitle{Agenda}
+
+    \begingroup
+        % Tighten the spacing between paragraphs/TOC lines
+        \setlength{\parskip}{0.3em} 
+        
+        % Optionally tighten the line spacing within an entry
+        %\baselineskip=1.2em 
+        
+        \setcounter{tocdepth}{1} % Show only sections
+    \tableofcontents
+    \setcounter{tocdepth}{2} % Reset back to default so subsections are tracked
+    \endgroup
+\end{frame}
+
+\section{Introduction}
+
+\begin{frame}
+	\frametitle{Objectives}
+
+    \begin{itemize}[<+- | alert@+>]
+        \item Define bloodborne pathogens
+        \item Identify workers who are at risk of exposure to bloodborne pathogens
+        \item Identify key aspects of a Bloodborne Pathogen Exposure Control Plan
+        \item Describe methods for controlling exposure to bloodborne pathogens
+        \item Describe steps to take when exposed to a bloodborne pathogen
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Introduction (1 of 2)}
+
+    \begin{columns}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{\linewidth}{A public health graphic on a red background patterned with thin diagonal lines, featuring a large white circle containing a red lightbulb icon above black text reading FACT 1 in 8 people with HIV are unaware of their infection, with white text reading hashtag DOINGIT in the bottom left corner and a white awareness ribbon logo beside white text reading ACT AGAINST AIDS in the bottom right corner.}{\textbf{Attribution:} \href{https://stacks.cdc.gov/view/cdc/40027}{The Centers for Disease Control and Prevention}, Public domain, via CDC Stacks}{cdc_40027_DS1}
+
+            \centering
+            \vspace{0.5em}
+            {\footnotesize 1986\par}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{0.5\linewidth}{A public health infographic divided into four colored quadrants above a white bottom panel, featuring a dark brown top left quadrant titled Facts about Ebola in the US, a blue top right quadrant stating You cannot get Ebola through AIR with a green wind icon, a yellow middle left quadrant stating You cannot get Ebola through WATER with a blue faucet icon, a green middle right quadrant stating You cannot get Ebola through FOOD grown or legally purchased in the US with orange icons of a drumstick, tomato, and fish, and a white bottom section with a blue CDC logo explaining that Ebola is only spread through the body fluids of an infected or deceased person, contaminated objects, infected fruit bats and primates, or semen from a recovered man.}{\textbf{Attribution:} \href{https://stacks.cdc.gov/view/cdc/256758}{The Centers for Disease Control and Prevention}, Public domain, via CDC Stacks}{ebola}
+
+            \centering
+            \vspace{0.5em}
+            {\footnotesize 2014\par}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Introduction (2 of 2)}
+
+    \begin{columns}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{0.25\linewidth}{A vertical CDC public health infographic titled TOP 5 THINGS EVERYONE NEEDS TO KNOW ABOUT ZIKA featuring a mosquito inside red concentric circles at the top, followed by five numbered sections with illustrations and explanatory text stating that Zika spreads primarily through infected mosquitoes and sex alongside a mosquito icon, the best prevention is avoiding bites with repellent and protective clothing alongside an insect repellent bottle, Zika is linked to microcephaly and birth defects alongside a pregnant woman, pregnant women should not travel to Zika areas alongside an airplane, and infected returning travelers can spread the virus through mosquito bites alongside a hand being sprayed with repellent, ending with a dark footer displaying WWW CDC GOV ZIKA and a blue CDC logo.}{\href{https://stacks.cdc.gov/view/cdc/41585}{The Centers for Disease Control and Prevention}, Public domain, via CDC Stacks}{zika}
+
+            \centering
+            \vspace{0.5em}
+            {\footnotesize 2016\par}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{0.625\linewidth}{A CDC public health infographic titled 2019 nCoV CORONAVIRUS STOP THE SPREAD OF GERMS with the subtitle Help prevent the spread of respiratory viruses like 2019 novel coronavirus, featuring six illustrated panels advising viewers to avoid close contact with sick people, cover coughs or sneezes with a tissue and throw it in the trash, avoid touching eyes, nose, and mouth, clean and disinfect frequently touched objects and surfaces, stay home when sick except to get medical care, and wash hands often with soap and water for at least 20 seconds, followed by a blue CDC logo and a yellow footer reading For more information www cdc gov nCoV.}{\href{https://stacks.cdc.gov/view/cdc/84899}{The Centers for Disease Control and Prevention}, Public domain, via CDC Stacks}{cdc_84899_DS1}
+
+            \centering
+            \vspace{0.5em}
+            {\footnotesize 2019\par}
+        \end{column}
+    \end{columns}    
+\end{frame}
+
+\section{Bloodborne Pathogens}
+
+\begin{frame}
+	\frametitle{What are Bloodborne Pathogens?}
+
+    \begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Pathogenic microorganisms present in human blood that can lead to diseases
+                \item Examples of primary concern:
+                \begin{itemize}
+                    \item{Hepatitis B (HBV)}
+                    \item{Hepatitis C (HCV)}
+                    \item{Human Immunodeficiency Virus (HIV)}
+                \end{itemize}
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{0.875\linewidth}{A square orange hazard warning sign with a thin black border, featuring a large black biohazard symbol centered above bold black capital letters reading BIOHAZARD.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:NMC_Hazard_-_Biohazard.svg}{Bigguy637}, CC0, via Wikimedia Commons}{NMC_Hazard_-_Biohazard}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Hepatitis B (HBV) (3 of 3)}
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item 296 million worldwide infections
+                \begin{itemize}
+                    \item 2.4 million Americans
+                    \item 20,000 new infections annually
+                    \item Numbers are getting better--vaccine
+                \end{itemize}
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{\linewidth}{A line graph titled Incidence of acute hepatitis B by year United States 1980 to 2014 showing the reported number of cases on the vertical axis from 0 to 30000 and years on the horizontal axis from 1980 to 2014 where the blue line rises from about 19000 cases in 1980 to a peak of just over 26000 cases in 1985 before declining steadily to roughly 3000 cases by 2014.}{\textbf{Attribution:} US Occupational Safety and Health Administration}{HBV_chart}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Hepatitis B (HBV) (2 of 3)}
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Causes Hepatitis B
+                \begin{itemize}
+                    \item Severe liver damage
+                    \item Jaundice
+                    \item Fatigue
+                    \item Nausea
+                \end{itemize}
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{\linewidth}{A colorized transmission electron micrograph showing four round orange hepatitis B virus particles clustered on the right and one on the bottom left against a textured blue and white background.}{\textbf{Attribution:} \href{https://wwwn.cdc.gov/PHIL/Details.aspx?pid=10755}{Centers for Disease Control}, Public domain, via Public Health Image Library, ID\# 10755}{10755_lores}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Hepatitis B (HBV) (3 of 3)}
+
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item More infectious than HIV -- 6\%-30\% from needlestick (HIV < 1\%)
+                \item Half of infected people don't know they're infected
+                \item Can survive more than a week in dried blood
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{\linewidth}{A colorized transmission electron micrograph showing four round orange hepatitis B virus particles clustered on the right and one on the bottom left against a textured blue and white background.}{\textbf{Attribution:} \href{https://wwwn.cdc.gov/PHIL/Details.aspx?pid=10755}{Centers for Disease Control and Prevention}, Public domain, via Public Health Image Library, ID\# 10755}{10755_lores}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Hepatitis C (HCV) (1 of 3)}
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Hepatitis C most common chronic bloodborne infection in U.S.
+                \item 3.2 million Americans infected
+                \item Most don't know they have it until liver damage shows up
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{\linewidth}{A three dimensional medical illustration of a translucent blue human torso highlighting an orange liver connected by a white pointer line to a circular magnified view of a spherical hepatitis C virus particle with a glowing orange core and translucent gray outer projections against a black background.}{\textbf{Attribution:} Centers for Disease Control and Prevention, Public domain}{what-is-hepatitis-c-thumbnail}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Hepatitis C (HCV) (2 of 3)}
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Jaundice
+                \item Fatigue
+                \item Nausea
+                \item Severe liver damage
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{\linewidth}{A three dimensional medical illustration of a translucent blue human torso highlighting an orange liver connected by a white pointer line to a circular magnified view of a spherical hepatitis C virus particle with a glowing orange core and translucent gray outer projections against a black background.}{\textbf{Attribution:} Centers for Disease Control and Prevention, Public domain}{what-is-hepatitis-c-thumbnail}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Hepatitis C (HCV) (3 of 3)}
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item{Chronic infection in 75\%-85\% of patients}
+                \item{70\% develop active liver disease}
+                \item{No vaccine}
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{\linewidth}{A three dimensional medical illustration of a translucent blue human torso highlighting an orange liver connected by a white pointer line to a circular magnified view of a spherical hepatitis C virus particle with a glowing orange core and translucent gray outer projections against a black background.}{\textbf{Attribution:} Centers for Disease Control and Prevention, Public domain}{what-is-hepatitis-c-thumbnail}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Human Immunodeficiency Virus (HIV) (1 of 2)}
+
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Leads to Acquired immunodeficiency syndrome (AIDS)
+                \item Attacks the immune system, opening body up to other diseases
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{0.875\linewidth}{A colorized scanning electron micrograph on a black background showing a large blue T cell with a folded bulbous surface covered in clusters of tiny yellow spherical HIV particles.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:HIV-infected_T_cell_(6813384933).jpg}{NIAID}, \href{https://creativecommons.org/licenses/by/2.0}{CC BY 2.0}, via Wikimedia Commons}{HIV-infected_T_cell_(6813384933)}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Human Immunodeficiency Virus (HIV) (2 of 2)}
+
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item 1.1 million infections
+                \item 35,000 new infections annually
+                \item Infected for life
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{0.875\linewidth}{A colorized scanning electron micrograph on a black background showing a large blue T cell with a folded bulbous surface covered in clusters of tiny yellow spherical HIV particles.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:HIV-infected_T_cell_(6813384933).jpg}{NIAID}, \href{https://creativecommons.org/licenses/by/2.0}{CC BY 2.0}, via Wikimedia Commons}{HIV-infected_T_cell_(6813384933)}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Other Bloodborne Diseases}
+
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Caused by viruses or bacteria
+                \item Circulate in blood at some phase; capable of being transmitted
+                \item Most are rare in the U.S.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{0.75\linewidth}{A colorized transmission electron micrograph showing small round blue Zika virus particles scattered among green cellular membranes and vesicles.}{\textbf{Attribution:} US Occupational Safety and Health Administration}{ZikaVirus}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Other Bloodborne Diseases}
+
+	\begin{columns}[t]
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Hepatitis D (HDV)
+                \item Syphilis
+                \item Malaria
+                \item Babesiosis
+                \item Brucellosis
+                \item Leptospirosis
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Arboviral Infections
+                \item Relapsing fever
+                \item Creutzfeldt-Jakob Disease
+                \item Human T-Lymphotropic Virus Type I
+                \item Viral Hemorrahagic Fever
+            \end{itemize}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\section{Risk of Exposure}
+
+\begin{frame}
+	\frametitle{Other Potentially Infection Material (OPIM)}
+	\begin{columns}
+	\begin{column}{0.48\linewidth}
+		\begin{itemize}[<+- | alert@+>]
+            \item Human body fluids
+            \item Any unfixed tissue or organ from human
+            \item Cultures, culture mediums, or other solutions
+            \item Experimental animal blood, tissues, or organs infected with HIV or HBV
+		\end{itemize}
+	\end{column}
+	\begin{column}{0.48\linewidth}
+		\shadowpic[]{0.875\linewidth}{A square orange hazard warning sign with a thin black border, featuring a large black biohazard symbol centered above bold black capital letters reading BIOHAZARD.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:NMC_Hazard_-_Biohazard.svg}{Bigguy637}, CC0, via Wikimedia Commons}{NMC_Hazard_-_Biohazard}
+	\end{column}
+	\end{columns}
+\end{frame}
+
+\subsection{Spread of Pathogens}
+
+\begin{frame}
+	\frametitle{Direct Contact}
+
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Infected blood or body fluid from one person is transferred directly to another person
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{\linewidth}{A close-up photograph of two people shaking hands against a textured light gray wall, with a darker-skinned arm entering from the upper left and a lighter-skinned arm entering from the upper right.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:Hermandad_-_friendship.jpg}{Rufino}, \href{https://creativecommons.org/licenses/by-sa/2.0}{CC BY-SA 2.0}, via Wikimedia Commons}{Hermandad_-_friendship}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Indirect Contact}
+
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item A person touches an object that contains the blood/body fluid of an infected person
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{0.625\linewidth}{A close-up photograph of the back of a light-skinned left hand with a tan adhesive bandage wrapped across the base of the index finger and knuckle, showing a couple of small red puncture wounds with minor bruising nearby on the skin against a blurred outdoor wooden deck and patio chair background.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:Adhesive_bandage_on_a_hand_following_a_dog_bite,_Singapore_-_20121225.jpg}{Jacklee}, \href{https://creativecommons.org/licenses/by-sa/4.0}{CC BY-SA 4.0}, via Wikimedia Commons}{Adhesive_bandage_on_a_hand_following_a_dog_bite,_Singapore_-_20121225}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Respiratory Transmission}
+
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item A person inhales respiratory droplets from an infected person (through cough or sneeze)
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{0.875\linewidth}{A woman with long dark hair wearing a black top and a cream ribbed cardigan sits at a dark table in an office room and coughs into the crook of her raised left elbow while resting her right hand on the tabletop.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:Woman_coughing.png}{MelConfidentiel}, \href{https://creativecommons.org/licenses/by/4.0}{CC BY 4.0}, via Wikimedia Commons}{Woman_coughing}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Vector-Borne Transmisison}
+
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item A person’s skin is penetrated by a bite (or other means) from an organism carrying the disease
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{\linewidth}{A close up photograph of a mosquito feeding on human skin with a bright red blood filled abdomen against a blurred green background.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:Mosquito_on_human_skin.jpg}{James Gathany, USCDCP}, CC0, via Wikimedia Commons}{Mosquito_on_human_skin}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{How Exposure Occurs}
+
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Needlesticks
+                \item Cuts from other contaminated sharps
+                \item Contact of mucous membrane or broken skin with blood or OPIM
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{\linewidth}{A close up photograph of a hypodermic needle attached to a clear graduated syringe held by a hand on the upper left being inserted into a fold of light skinned abdominal tissue pinched by another hand on the lower right.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:Hypodermic_Needle_Stomach_Injection_3-1-08_8278.jpg}{Steven Depolo}, \href{https://creativecommons.org/licenses/by/2.0}{CC BY 2.0}, via Wikimedia Commons}{Hypodermic_Needle_Stomach_Injection_3-1-08_8278}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Occupational Exposure}
+
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item 5.6 million healthcare workers at risk
+                \item \emph{ALL} occupational exposure to blood or OPIM is a risk
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{\linewidth}{A healthcare worker wearing blue scrubs, white gloves, and a surgical mask administers a vaccine injection into the left upper arm of a seated female soldier wearing an olive drab t-shirt and a black face mask inside a clinic room, while another uniformed soldier wearing glasses and a mask stands near a table in the background beneath a yellow bulletin board.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:U_S_Army_Health_Clinic_Kaiserslautern_inoculates_first_healthcare_workers_with_COVID-19_vaccine_(6470824).jpg}{William Beach}, Public domain, via Wikimedia Commons}{U_S_Army_Health_Clinic_Kaiserslautern_inoculates_first_healthcare_workers_with_COVID-19_vaccine_(6470824)}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Occupational Exposure}
+
+    \shadowpic[]{0.5\linewidth}{A three dimensional pie chart titled Figure 1 Occupational Groups of Healthcare Personnel Exposed to Blood or Body Fluids NaSH June 1995 to December 2003 with N equal to 23197 showing Nurse at 44 percent, Physician at 28 percent, Technician at 15 percent, Student at 4 percent, Other at 4 percent, Housekeeping or Maintenance at 3 percent, Clerical or Admin at 1 percent, Dental at 1 percent, and Research at 1 percent, with a footnote stating missing values are not included in the total n.}{\textbf{Attribution:} Occupational Safety and Health Administration}{exposure1}
+\end{frame}
+
+\section{Exposure Control Plan}
+
+\begin{frame}
+	\frametitle{Exposure Control Plan}
+
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Written plan
+                \item Standard OSHA review schedule: annual, new procedures, new job, etc.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{0.75\linewidth}{A white three ring binder bordered with red and white diagonal stripes featuring bold black text reading EXPOSURE CONTROL PLAN centered above an orange and black biohazard warning symbol and label reading BIOHAZARD.}{\textbf{Attribution:} Occupational Safety and Health Administration}{plan}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Required Elements (1 of 2)}
+    
+    \begin{itemize}[<+- | alert@+>]
+        \item Exposure determination
+        \begin{itemize}
+            \item Identify job classifications with occupational exposure to blood or OPIM
+        \end{itemize}
+        \item Schedule/method of implementation
+        \item Procedure for evaluation of exposure incidents
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Required Elements (2 of 2)}
+	\begin{columns}[t]
+	\begin{column}{0.48\linewidth}
+		\begin{itemize}[<+- | alert@+>]
+			\item Potential exposure determination
+			\item Safe work practices
+			\item Changes in technology that reduce/eliminate exposure
+			\item Decontaminating equipment
+		\end{itemize}
+	\end{column}
+	\begin{column}{0.48\linewidth}
+		\begin{itemize}[<+- | alert@+>]
+			\item Selecting and using PPE
+			\item Handling biohazard waste
+			\item Labels and signs
+			\item Training requirements
+			\item Recordkeeping requirements
+			\item Annual review and update
+		\end{itemize}
+	\end{column}
+	\end{columns}
+\end{frame}
+
+\section{Controlling Exposures}
+
+\begin{frame}
+	\frametitle{Observe Standard Precautions}
+
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Treat \emph{ALL} blood and bodily fluids as if they are contaminated
+                \item Proper cleanup and decontamination
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{\linewidth}{Three healthcare workers standing inside a clinical room wearing personal protective equipment, featuring a worker in the foreground wearing a blue gown, blue head cover, clear goggles, and a white mask, a worker next to them in a white hooded protective suit with goggles and a white mask, and a third worker in the background on the left wearing a white coat and a white mask behind a blue plastic chair.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:Healthcare_workers_wearing_PPE_03.jpg}{Javed Anees}, CC0, via Wikimedia Commons}{Healthcare_workers_wearing_PPE_03}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Controlling Exposures}
+
+	\begin{columns}[t]
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Evaluate available engineering controls
+                \item Review new devices and technologies annually
+                \item Implement appropriate engineering controls/devices
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Train employees on safe use and disposal
+                \item Document evaluation and implementation in ECP
+                \item Review, update ECP at least annually
+            \end{itemize}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Engineering/Administrative Controls}
+	\begin{columns}[t]
+        \begin{column}{0.33\linewidth}
+            \centering
+            {\footnotesize Needle caps\par}
+            \shadowpic[]{\linewidth}{A close up studio photograph on a plain light gray background showing a hypodermic needle with a translucent green plastic hub lying horizontally below a clear ribbed plastic protective needle cap.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:Hypodermic_needle_with_needle_cap.jpeg}{Fifo}, \href{https://creativecommons.org/licenses/by-sa/2.5}{CC BY-SA 2.5}, via Wikimedia Commons}{Hypodermic_needle_with_needle_cap}            
+        \end{column}
+        \begin{column}{0.33\linewidth}
+            \centering
+            {\footnotesize Sharps containers\par}
+            \shadowpic[]{\linewidth}{Five assorted medical sharps disposal containers of different shapes and sizes arranged on a plain light gray background, including a red rectangular Vacutainer needle disposal container on the left, a tall yellow container in the back center, a tall red Sharpsafe cylinder on the back right, a translucent rectangular container with a red lid and handle in the front center, and a slim white rectangular disposal box resting on top of the front container, all labeled with biohazard symbols and safety warnings.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:Improperly_Discarded_\%E2\%80\%98Sharps\%E2\%80\%99_Can_Be_Dangerous_(6322401410).jpg}{The U.S. Food and Drug Administration}, Public domain, via Wikimedia Commons}{Improperly_Discarded_‘Sharps’_Can_Be_Dangerous_(6322401410)}
+        \end{column}
+        \begin{column}{0.33\linewidth}
+            \centering
+            {\footnotesize Hand hygiene\par}
+            \shadowpic[]{\linewidth}{A close up photograph of dark skinned hands being washed under running water from a metal faucet inside a white ceramic sink with a clear plastic bottle with an orange cap in the right foreground.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:Lavage_de_mains_\%C3\%A0_l\%27eau_au_robinet_dans_un_laboratoire_au_B\%C3\%A9nin.jpg}{Adoscam}, \href{https://creativecommons.org/licenses/by-sa/4.0}{CC BY-SA 4.0}, via Wikimedia Commons}{Lavage_de_mains_à_l'eau_au_robinet_dans_un_laboratoire_au_Bénin}            
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{PPE Examples}
+	\begin{columns}
+	\begin{column}{0.48\linewidth}
+		\begin{itemize}[<+- | alert@+>]
+			\item{Gloves}
+			\item{Masks}
+			\item{Aprons/Smocks/Gowns}
+			\item{Face shields}
+			\item{CPR pocket masks}
+		\end{itemize}
+	\end{column}
+	\begin{column}{0.48\linewidth}
+		\shadowpic[]{\linewidth}{Three healthcare workers standing inside a clinical room wearing personal protective equipment, featuring a worker in the foreground wearing a blue gown, blue head cover, clear goggles, and a white mask, a worker next to them in a white hooded protective suit with goggles and a white mask, and a third worker in the background on the left wearing a white coat and a white mask behind a blue plastic chair.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:Healthcare_workers_wearing_PPE_03.jpg}{Javed Anees}, CC0, via Wikimedia Commons}{Healthcare_workers_wearing_PPE_03}
+	\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Employer Responsibilities}
+	\begin{itemize}[<+- | alert@+>]
+		\item Perform hazard assessment
+		\item Identify and provide appropriate PPE to employee at no cost
+		\item Train employees on use and care
+		\item Maintain/replace PPE
+		\item Review, update, evaluate PPE program
+	\end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Employer PPE Tasks}
+	\begin{columns}[t]
+	\begin{column}{0.48\linewidth}
+		\begin{block}{PPE Selection}
+			\begin{itemize}[<+- | alert@+>]
+				\item Safe design and construction
+				\item Fit comfortably
+			\end{itemize}
+		\end{block}
+	\end{column}
+	\pause
+	\begin{column}{0.48\linewidth}
+		\begin{block}{PPE Training}
+			\begin{itemize}[<+- | alert@+>]
+				\item When it is necessary
+				\item What kind is necessary
+				\item Proper wearing/adjusting
+				\item Limitations
+				\item Proper care, maintenance, useful life, disposal
+			\end{itemize}
+		\end{block}
+	\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Employee Responsibilities}
+	\begin{itemize}[<+- | alert@+>]
+		\item Properly wear PPE
+		\item Attend training
+		\item Care for, clean, and maintain
+		\item Notify when repairs/replacement needed
+	\end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Housekeeping}
+
+    \begin{itemize}[<+- | alert@+>]
+        \item All equipment/surfaces cleaned and disinfected after contact with blood or OPIM
+        \item Gross contamination may require soap and water first -- disinfectants may not work with blood
+        \item Protective coverings must be removed/replaced as soon as possible
+        \item Containers must be inspected/disinfected regularly or when contamination is visible
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{OSHA and Glass}
+
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Broken glass may \emph{NEVER} be picked up by hand--mechanical means \emph{only}
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{\linewidth}{A close up overhead photograph of broken shards of clear glass scattered across the wet bottom of a stainless steel kitchen sink.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:Broken_glass_1_2021-01-08.jpeg}{FASTILY}, \href{https://creativecommons.org/licenses/by-sa/4.0}{CC BY-SA 4.0}, via Wikimedia Commons}{Broken_glass_1_2021-01-08}   
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Cleanup and Decontamination}
+
+    \begin{itemize}[<+- | alert@+>]
+        \item Wear protective gloves
+        \item Use appropriate disinfectant
+        \item Clean and disinfect contaminated equipment and work surfaces
+        \item Thoroughly wash up immediately after exposure
+        \item Properly dispose of contaminated PPE, towels, rags, etc.
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Body Fluid Cleanup Video}
+
+    \centering
+    \href{https://www.youtube.com/watch?v=OgCne5F5coY}{Body Fluid Cleanup Procedures}\\
+
+    {\footnotesize \href{https://www.youtube.com/watch?v=OgCne5F5coY}{https://www.youtube.com/watch?v=OgCne5F5coY}\par}
+    
+    {\tiny Video \textcopyright{} ProCPR via YouTube.com\par}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Regulated Waste Disposal}
+
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Closable
+                \item Constructed to contain all contents and prevent leakage of fluids
+                \item Labeled or color-coded
+                \item Closed before removal to prevent spillage or protrusion of contents
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{0.5\linewidth}{A healthcare worker in a blue surgical gown, blue bouffant cap, white face mask, and white gloves stands in profile against a light blue tiled wall holding up a large tied red plastic biohazard bag printed with biohazard symbols and white text reading CAUTION BIOHAZARD.}{\textbf{Attribution:} US Occupational Safety and Health Administration}{garbage}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Regulated Waste Disposal}
+
+	\begin{columns}
+	\begin{column}{0.48\linewidth}
+		\begin{itemize}[<+- | alert@+>]
+			\item Sharps must be contained in closable, puncture-resistant, leak proof containers
+			\item Any container with outside contamination must be placed inside another container
+		\end{itemize}
+	\end{column}
+	\begin{column}{0.48\linewidth}
+		\shadowpic[]{\linewidth}{Five assorted medical sharps disposal containers of different shapes and sizes arranged on a plain light gray background, including a red rectangular Vacutainer needle disposal container on the left, a tall yellow container in the back center, a tall red Sharpsafe cylinder on the back right, a translucent rectangular container with a red lid and handle in the front center, and a slim white rectangular disposal box resting on top of the front container, all labeled with biohazard symbols and safety warnings.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:Improperly_Discarded_\%E2\%80\%98Sharps\%E2\%80\%99_Can_Be_Dangerous_(6322401410).jpg}{The U.S. Food and Drug Administration}, Public domain, via Wikimedia Commons}{Improperly_Discarded_‘Sharps’_Can_Be_Dangerous_(6322401410)}
+	\end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Laundry}
+    
+    \begin{itemize}[<+- | alert@+>]
+        \item Handled as little as possible
+        \item Bagged/containerized at location of use
+        \item \emph{SHALL NOT} be sorted or rinsed at location of use
+        \item Placed in proper containers
+        \item PPE must be used to handle
+        \item Employees \emph{cannot} take PPE home to launder
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Training}
+
+    \begin{itemize}[<+- | alert@+>]
+        \item All employees with occupational exposure
+        \item Employees trained in first aid/CPR
+        \item No cost/during working hours
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Hepatitis B Vaccine}
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Offered to all potentially exposed employees
+                \item Provided at no cost to employees
+                \item Declination form
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{0.5\linewidth}{Two clear glass vials of Hepatitis B vaccine standing side by side against a blue gradient background, with the left vial having a dark blue cap and an orange and white label reading Recombivax HB Adult Formulation and the right vial having a silver cap and a white label reading Heptavax B.}{\textbf{Attribution:} US Occupational Safety and Health Administration}{vaccine}
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\section{When Exposure Occurs}
+
+\begin{frame}
+	\frametitle{Exposure Incident}
+	
+    A specific eye, mouth, other mucous membrane, non-intact skin, or parenteral contact with blood or other potentially infectious materials (OPIM), as defined in the standard that results from the performance of a worker’s duties.
+\end{frame}
+
+\begin{frame}
+	\frametitle{Immediate Actions}
+
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item Wash needlesticks and cuts with soap and water
+                \item Flush splashes to the nose, mouth, or skin with water
+                \item Irrigate eyes with clean water, saline, or sterile irrigants
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{\linewidth}{A close up photograph of dark skinned hands being washed under running water from a metal faucet inside a white ceramic sink with a clear plastic bottle with an orange cap in the right foreground.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:Lavage_de_mains_\%C3\%A0_l\%27eau_au_robinet_dans_un_laboratoire_au_B\%C3\%A9nin.jpg}{Adoscam}, \href{https://creativecommons.org/licenses/by-sa/4.0}{CC BY-SA 4.0}, via Wikimedia Commons}{Lavage_de_mains_à_l'eau_au_robinet_dans_un_laboratoire_au_Bénin}  
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{What Not to Do}
+
+	\begin{columns}
+        \begin{column}{0.48\linewidth}
+            \begin{itemize}[<+- | alert@+>]
+                \item No evidence that antiseptics or squeezing help
+                \item Caustics (bleach) not recommeded
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\linewidth}
+            \shadowpic[]{\linewidth}{A close up photograph of dark skinned hands being washed under running water from a metal faucet inside a white ceramic sink with a clear plastic bottle with an orange cap in the right foreground.}{\textbf{Attribution:} \href{https://commons.wikimedia.org/wiki/File:Lavage_de_mains_\%C3\%A0_l\%27eau_au_robinet_dans_un_laboratoire_au_B\%C3\%A9nin.jpg}{Adoscam}, \href{https://creativecommons.org/licenses/by-sa/4.0}{CC BY-SA 4.0}, via Wikimedia Commons}{Lavage_de_mains_à_l'eau_au_robinet_dans_un_laboratoire_au_Bénin}  
+        \end{column}
+	\end{columns}
+\end{frame}
+
+\begin{frame}
+	\frametitle{When Exposure Occurs}
+
+    \begin{itemize}[<+- | alert@+>]
+        \item{Report exposure immediately}
+        \item{Direct employee to healthcare professional}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}
+	\frametitle{When Exposure Occurs}
+
+	\begin{itemize}[<+- | alert@+>]
+		\item Route(s) of exposure and circumstances
+		\item Source individual
+		\item Collect/test blood for HBV and HIV serological status
+		\item Post exposure prophylaxis (when medically indicated)
+		\item Counseling
+		\item Evaluation
+	\end{itemize}
+\end{frame}
+
+\begin{frame}
+    \centering
+    {\Huge \textbf{\textcolor{BakerADARed}{Questions?}}}
+\end{frame}
+
+\section{Review}
+
+\begin{frame}
+	\frametitle{Review}
+Bloodborne pathogens can be transmitted by XXX.
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{Sexual intercourse or intravenous drug use}
+        \item{Rubbing an eye after coming in contact with potentially infectious material}
+        \item{Potentially infectious material coming in contact with inflamed acne or sunburn blisters}
+        \item{All of the above}
+    \end{enumerate}
+    % \pause
+    % \Large{\textbf{All of the above}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+Bloodborne pathogens can be transmitted by XXX.
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{Sexual intercourse or intravenous drug use}
+        \item{Rubbing an eye after coming in contact with potentially infectious material}
+        \item{Potentially infectious material coming in contact with inflamed acne or sunburn blisters}
+        \item{All of the above}
+    \end{enumerate}
+    \pause
+    \Large{\textbf{All of the above}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+Employees should use PPE when \rule{1cm}{0.15mm}.
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{there is a reasonable anticipation of contact with blood or OPIM}
+        \item{cleaning up spills}
+        \item{responding to an emergency}
+        \item{all of the above}
+    \end{enumerate}
+    % \pause
+    % \Large{\textbf{All of the above}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+Employees should use PPE when \rule{1cm}{0.15mm}.
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{there is a reasonable anticipation of contact with blood or OPIM}
+        \item{cleaning up spills}
+        \item{responding to an emergency}
+        \item{all of the above}
+    \end{enumerate}
+    \pause
+    \Large{\textbf{All of the above}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+Which of the following is an example of a work practice control?
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{Spill kits}
+        \item{Accessible handwashing stations}
+        \item{Proper decontamination of spill areas}
+        \item{Red hazardous waste bags}
+    \end{enumerate}
+    % \pause
+    % \Large{\textbf{Proper decontamination of spill areas}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+Which of the following is an example of a work practice control?
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{Spill kits}
+        \item{Accessible handwashing stations}
+        \item{Proper decontamination of spill areas}
+        \item{Red hazardous waste bags}
+    \end{enumerate}
+    \pause
+    \Large{\textbf{Proper decontamination of spill areas}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+Which of the following is a standard precaution for workers exposed to bloodborne pathogens?
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{Treat all liquids as hazardous for HIV}
+        \item{Treat all blood and bodily fluids of patients as potentially infectious materials}
+        \item{Test all blood and unknown bodily fluids for HIV after spills}
+        \item{Label unknown liquids with hazard signs}
+    \end{enumerate}
+    % \pause
+    % \Large{\textbf{Treat all blood and bodily fluids of patients as potentially infectious materials}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+Which of the following is a standard precaution for workers exposed to bloodborne pathogens?
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{Treat all liquids as hazardous for HIV}
+        \item{Treat all blood and bodily fluids of patients as potentially infectious materials}
+        \item{Test all blood and unknown bodily fluids for HIV after spills}
+        \item{Label unknown liquids with hazard signs}
+    \end{enumerate}
+    \pause
+    \Large{\textbf{Treat all blood and bodily fluids of patients as potentially infectious materials}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+Hepatitis B is an inflammation of which body organ?
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{Kidney}
+        \item{Lungs}
+        \item{Larynx}
+        \item{Liver}
+    \end{enumerate}
+    % \pause
+    % \Large{\textbf{Liver}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+Hepatitis B is an inflammation of which body organ?
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{Kidney}
+        \item{Lungs}
+        \item{Larynx}
+        \item{Liver}
+    \end{enumerate}
+    \pause
+    \Large{\textbf{Liver}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+In the event of an exposure incident, which following action should be taken first?
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{Notify appropriate personnel}
+        \item{Wash the area thoroughly}
+        \item{Seek medical treatment}
+        \item{Complete an incident or accident report}
+    \end{enumerate}
+    % \pause
+    % \Large{\textbf{Wash the area thoroughly}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+In the event of an exposure incident, which following action should be taken first?
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{Notify appropriate personnel}
+        \item{Wash the area thoroughly}
+        \item{Seek medical treatment}
+        \item{Complete an incident or accident report}
+    \end{enumerate}
+    \pause
+    \Large{\textbf{Wash the area thoroughly}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+Which of the following actions can help prevent exposure to bloodborne pathogens?
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{Wearing latex gloves}
+        \item{Wearing goggles}
+        \item{Washing hands}
+        \item{All of the above}
+    \end{enumerate}
+    % \pause
+    % \Large{\textbf{All of the above}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+Which of the following actions can help prevent exposure to bloodborne pathogens?
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{Wearing latex gloves}
+        \item{Wearing goggles}
+        \item{Washing hands}
+        \item{All of the above}
+    \end{enumerate}
+    \pause
+    \Large{\textbf{All of the above}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+A vaccine is only available for which of the following major bloodborne pathogen viruses?
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{HIV}
+        \item{Hepatitis B}
+        \item{Hepatitis C}
+        \item{No vaccines are available for any of the three major BBP viruses}
+    \end{enumerate}
+    % \pause
+    % \Large{\textbf{Hepatitis B}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+A vaccine is only available for which of the following major bloodborne pathogen viruses?
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{HIV}
+        \item{Hepatitis B}
+        \item{Hepatitis C}
+        \item{No vaccines are available for any of the three major BBP viruses}
+    \end{enumerate}
+    \pause
+    \Large{\textbf{Hepatitis B}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+Which of the following are potential routes of entry for bloodborne pathogens?
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{Mucous membranes of the eyes, nose, and mouth}
+        \item{Non-intact skin}
+        \item{Penetration by a contaminated sharp object}
+        \item{All of the above}
+    \end{enumerate}
+    % \pause
+    % \Large{\textbf{All of the above}}
+\end{frame}
+
+\begin{frame}
+	\frametitle{Review}
+Which of the following are potential routes of entry for bloodborne pathogens?
+    
+    \begin{enumerate}[<+- | alert@+>]
+        \item{Mucous membranes of the eyes, nose, and mouth}
+        \item{Non-intact skin}
+        \item{Penetration by a contaminated sharp object}
+        \item{All of the above}
+    \end{enumerate}
+    \pause
+    \Large{\textbf{All of the above}}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Copyright Notice}
+    
+    {\scriptsize
+    \PresTitle{} \textcopyright{} 2026 by Brad Peirson is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0). To view a copy of the official license, visit \href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{https://creativecommons.org/licenses/by-nc-sa/4.0/}.
+
+    \vspace{0.5em}
+
+    \textbf{Exceptions and Exclusions}
+
+    \begin{itemize}
+        \item[Baker College Branding \& Trademarks:]All Baker College logos, trademarks, wordmarks, seals, slide design templates, and proprietary branding elements contained in these materials are \textbf{EXCLUDED} from the CC BY-NC-SA 4.0 license. All rights are reserved by Baker College. Express written permission from Baker College is required for any use, copying, or redistribution of these elements.
+        \item[Third-Party Media \& Content:] Any third-party images, graphics, diagrams, or external media incorporated in these materials are included under their respective original licenses or permissions and are individually attributed at their point of use. 
+        \item[Original Author Content:] All unattributed figures, diagrams, text, code snippets, and media are original works created by the author and are licensed under the CC BY-NC-SA 4.0 license.
+    \end{itemize}
+
+    The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.
+    \par}
+\end{frame}
+
+\end{document}
+
+% \begin{frame}
+%     \frametitle{Test Todo}
+
+%     % Usage: \tikztodo[width]{height}{description/notes}
+%     \tikztodo[0.7\textwidth]{4cm}{Convert block diagram of feedback loop}
+% \end{frame}
